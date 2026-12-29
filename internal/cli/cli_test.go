@@ -20,6 +20,7 @@ func TestExecute_Payload(t *testing.T) {
 		{"-h", []string{"-h"}, "trialcli: "},
 		{"--version", []string{"--version"}, "trialcli " + version.Version},
 		{"-v", []string{"-v"}, "trialcli " + version.Version},
+		{"version", []string{"version"}, "trialcli " + version.Version},
 		{"--help wins over --version", []string{"--version", "--help"}, "trialcli: "},
 		{"--help wins over an unknown argument", []string{"input", "--help"}, "trialcli: "},
 	}

@@ -44,6 +44,7 @@ var usage = fmt.Sprintf(`trialcli: Count the words of each input line.
 Usage:
   trialcli --help
   trialcli --version
+  trialcli version
 
 Flags:
   -h, --help      Print this help
@@ -111,7 +112,7 @@ func run(args []string, stdout io.Writer) error {
 		switch arg {
 		case "-h", "--help":
 			help = true
-		case "-v", "--version":
+		case "-v", "--version", "version":
 			showVersion = true
 		default:
 			unknown = append(unknown, arg)
