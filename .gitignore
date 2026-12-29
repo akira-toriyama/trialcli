@@ -1,5 +1,5 @@
 # Go build artifacts
-/go-template
+/trialcli
 /bin/
 /dist/
 *.exe

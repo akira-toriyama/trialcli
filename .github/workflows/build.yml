@@ -57,5 +57,5 @@ jobs:
 
       - name: smoke test
         run: |
-          go build -o /tmp/go-template ./cmd/go-template
-          sh scripts/smoke.sh /tmp/go-template
+          go build -o /tmp/trialcli ./cmd/trialcli
+          sh scripts/smoke.sh /tmp/trialcli

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/akira-toriyama/go-template/internal/version"
+	"github.com/akira-toriyama/trialcli/internal/version"
 )
 
 func TestExecute_Payload(t *testing.T) {
@@ -16,12 +16,12 @@ func TestExecute_Payload(t *testing.T) {
 		args []string
 		want string // how stdout begins
 	}{
-		{"--help", []string{"--help"}, "go-template: "},
-		{"-h", []string{"-h"}, "go-template: "},
-		{"--version", []string{"--version"}, "go-template " + version.Version},
-		{"-v", []string{"-v"}, "go-template " + version.Version},
-		{"--help wins over --version", []string{"--version", "--help"}, "go-template: "},
-		{"--help wins over an unknown argument", []string{"input", "--help"}, "go-template: "},
+		{"--help", []string{"--help"}, "trialcli: "},
+		{"-h", []string{"-h"}, "trialcli: "},
+		{"--version", []string{"--version"}, "trialcli " + version.Version},
+		{"-v", []string{"-v"}, "trialcli " + version.Version},
+		{"--help wins over --version", []string{"--version", "--help"}, "trialcli: "},
+		{"--help wins over an unknown argument", []string{"input", "--help"}, "trialcli: "},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -49,15 +49,15 @@ func TestExecute_Errors(t *testing.T) {
 	}{
 		{
 			"no argument", nil,
-			`{"error":{"kind":"usage","retryable":false,"exit":2,"message":"go-template needs an argument: it takes --help and --version","hint":"go-template --help"}}` + "\n",
+			`{"error":{"kind":"usage","retryable":false,"exit":2,"message":"trialcli needs an argument: it takes --help and --version","hint":"trialcli --help"}}` + "\n",
 		},
 		{
 			"an unknown argument is quoted as it was typed", []string{"--<yaml>"},
-			`{"error":{"kind":"usage","retryable":false,"exit":2,"message":"go-template does not know the argument '--<yaml>': it takes --help and --version","hint":"go-template --help"}}` + "\n",
+			`{"error":{"kind":"usage","retryable":false,"exit":2,"message":"trialcli does not know the argument '--<yaml>': it takes --help and --version","hint":"trialcli --help"}}` + "\n",
 		},
 		{
 			"the first unknown argument is the one named", []string{"", "input"},
-			`{"error":{"kind":"usage","retryable":false,"exit":2,"message":"go-template does not know the argument '': it takes --help and --version","hint":"go-template --help"}}` + "\n",
+			`{"error":{"kind":"usage","retryable":false,"exit":2,"message":"trialcli does not know the argument '': it takes --help and --version","hint":"trialcli --help"}}` + "\n",
 		},
 	}
 	for _, c := range cases {
@@ -102,10 +102,10 @@ func TestExecute_HelpDocumentsTheContract(t *testing.T) {
 	}
 	for _, want := range []string{
 		fmt.Sprintf("  %d  ok\n", codeOK),
-		fmt.Sprintf("  %d  go-template cannot run these arguments\n", codeRejected),
+		fmt.Sprintf("  %d  trialcli cannot run these arguments\n", codeRejected),
 		fmt.Sprintf("  %d  internal or I/O error\n", codeInternal),
 		"    usage       the command line is wrong\n",
-		"    internal    a defect in go-template",
+		"    internal    a defect in trialcli",
 	} {
 		if !strings.Contains(stdout.String(), want) {
 			t.Errorf("--help does not document %q:\n%s", want, stdout.String())

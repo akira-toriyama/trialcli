@@ -42,15 +42,15 @@ else
 fi
 
 echo "→ build binary for live checks"
-go build -o bin/go-template ./cmd/go-template
+go build -o bin/trialcli ./cmd/trialcli
 
 if command -v govulncheck >/dev/null 2>&1; then
   echo "→ govulncheck (source and binary)"
   govulncheck ./...
-  govulncheck -mode binary bin/go-template
+  govulncheck -mode binary bin/trialcli
 else
   echo "→ govulncheck (skipped — not installed; CI runs it)"
 fi
 
-sh scripts/smoke.sh bin/go-template
+sh scripts/smoke.sh bin/trialcli
 echo "✓ all checks passed"

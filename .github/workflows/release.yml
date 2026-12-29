@@ -3,7 +3,7 @@ name: release
 # The rolling draft of the next release. A push to main makes glyph walk the
 # commits since the last v* tag, compute the next version from their sigils, and
 # write one DRAFT release: its title, its notes and the footer below. glyph builds
-# nothing. The job after it builds go-template at that version and attaches the
+# nothing. The job after it builds trialcli at that version and attaches the
 # files to the draft. What it builds and checks, and how to publish the draft:
 # https://github.com/akira-toriyama/.github/blob/main/docs/go-release.md
 #
@@ -30,10 +30,6 @@ permissions: {}
 
 jobs:
   release:
-    # The template releases nothing, and the job after this one is skipped with it.
-    # The condition names the repository and does not read `is_template`: with that
-    # setting off, the template would draft a release of its own.
-    if: github.repository != 'akira-toriyama/go-template'
     permissions:
       contents: write # the draft
       pull-requests: read # glyph reads the commits of each merged pull request
@@ -46,13 +42,13 @@ jobs:
         ## Install
 
         ```sh
-        brew install akira-toriyama/tap/go-template
+        brew install akira-toriyama/tap/trialcli
         ```
 
         Or take the archive for your system from the assets below: Linux or macOS, amd64 or arm64. To check that a workflow of this repository built it:
 
         ```sh
-        gh attestation verify <archive> --repo akira-toriyama/go-template
+        gh attestation verify <archive> --repo akira-toriyama/trialcli
         ```
 
   assets:

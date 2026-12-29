@@ -1,4 +1,4 @@
-# golangci-lint v2 config for go-template. Conservative, fast linters that catch
+# golangci-lint v2 config for trialcli. Conservative, fast linters that catch
 # real bugs and keep style consistent without fighting the developer.
 version: "2"
 

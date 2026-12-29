@@ -1,4 +1,4 @@
-// Package version carries go-template's build identity. Version/Commit/Date are
+// Package version carries trialcli's build identity. Version/Commit/Date are
 // injected at release time via -ldflags "-X .../internal/version.Version=...".
 // What the linker did not inject, Get takes from what the Go toolchain embedded
 // in the binary (runtime/debug): the commit and date in a build from a checkout,
@@ -20,7 +20,7 @@ var (
 	Date    = ""
 )
 
-// Info is the build identity that `go-template --version` prints.
+// Info is the build identity that `trialcli --version` prints.
 type Info struct {
 	Version string
 	Commit  string

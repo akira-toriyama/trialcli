@@ -20,22 +20,22 @@ rejects() {
   rc=0
   out="$("$BIN" "$2" 2>/dev/null </dev/null)" || rc=$?
   if [ "$rc" -ne 2 ]; then
-    echo "  expected exit 2 for 'go-template $2', got $rc" >&2
+    echo "  expected exit 2 for 'trialcli $2', got $rc" >&2
     exit 1
   fi
   if [ -n "$out" ]; then
-    echo "  'go-template $2' wrote to stdout: $out" >&2
+    echo "  'trialcli $2' wrote to stdout: $out" >&2
     exit 1
   fi
   err="$("$BIN" "$2" 2>&1 >/dev/null </dev/null)" || true
   if [ "$(printf '%s\n' "$err" | wc -l)" -ne 1 ]; then
-    echo "  'go-template $2' wrote more than one line to stderr: $err" >&2
+    echo "  'trialcli $2' wrote more than one line to stderr: $err" >&2
     exit 1
   fi
   case "$err" in
     '{"error":{"kind":"'"$1"'","retryable":false,"exit":2,'*'}}') ;;
     *)
-      echo "  'go-template $2' wrote to stderr: $err" >&2
+      echo "  'trialcli $2' wrote to stderr: $err" >&2
       exit 1
       ;;
   esac
